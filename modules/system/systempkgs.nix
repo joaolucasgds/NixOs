@@ -37,6 +37,7 @@
         gradle
         jdk21
         jdk25
+        gcc
 
         # --- Internet & Communication ---
         brave               # Browser
