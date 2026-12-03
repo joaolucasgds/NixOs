@@ -34,6 +34,11 @@
             };
 
             ExtensionSettings = {
+                "*" = {
+                    installation_mode = "blocked";
+                    blocked_install_message = "Extensions are managed declaratively through NixOS.";
+                };
+
                 "uBlock0@raymondhill.net" = {
                     install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
                     installation_mode = "force_installed";
