@@ -1,5 +1,6 @@
 __:
 {
+    xdg.configFile."concord/config.toml".force = true;
     programs.concord = {
         enable = true;
         settings = {
