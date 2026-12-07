@@ -44,6 +44,12 @@
             url = "github:AvengeMedia/DankMaterialShell/stable";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        cachyos = {
+            url = "github:xddxdd/nix-cachyos-kernel";
+            # Why not?
+            # inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = { nixpkgs, ... }@inputs: 
