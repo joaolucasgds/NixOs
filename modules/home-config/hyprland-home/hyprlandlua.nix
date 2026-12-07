@@ -117,6 +117,7 @@ in
             hl.bind("CONTROL + ALT + TAB", hl.dsp.window.close())
             hl.bind("CONTROL + ALT + TAB", hl.dsp.exec_cmd("dms ipc call bar reveal index 0"))
             hl.bind("CONTROL + SHIFT + Q", hl.dsp.exec_cmd(terminal))
+            hl.bind("CONTROL + SHIFT + backslash", hl.dsp.exec_cmd("dms ipc call notepad toggle"))
             hl.bind("CONTROL + SHIFT + S", hl.dsp.exec_cmd("zen-beta"))
             hl.bind("CONTROL + SHIFT + D", hl.dsp.exec_cmd("kitty -e tmux new-session -A -s concord /etc/profiles/per-user/${config.home.username}/bin/concord"))
             hl.bind("CONTROL + SHIFT + 1", hl.dsp.exec_cmd("proton-pass"))
