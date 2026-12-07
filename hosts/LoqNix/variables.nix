@@ -47,6 +47,7 @@ in
     windowsBootEntry = builtins.trace "WindowsBootEntry = ${windowsBootEntry}" windowsBootEntry;
 
     #Then i set here too which is dumb, should only be one spot
+    vmTools = false;
     laptop = true;
 
     #automatic github key would be better
