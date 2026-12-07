@@ -25,6 +25,7 @@ let
     ];
     #                                                                                                       11
     windowsBootEntryList = [ "0000" "0001" "0002" "0003" "0004" "0005" "0006" "0007" "0008" "0009" "0010" "None"];
+    eac = kernel == "linuxPackages-cachyos-eac";
 
     #Setting here
     kernel = builtins.elemAt kernelList 0;
