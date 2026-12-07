@@ -37,7 +37,6 @@ in
 
             hl.on("hyprland.start", function()
                 hl.exec_cmd("${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
-                hl.exec_cmd("sleep 3 && adb connect 192.168.3.113:5555")
                 hl.exec_cmd("bash -c 'hyprctl dispatch submap nothing; while ! hyprctl layers -j | grep -q \"dms:bar\"; do sleep 0.1; done; sleep 0.5; hyprctl dispatch submap reset'")
                 hl.exec_cmd("fcitx5 -d -r")
                 hl.exec_cmd("${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1")
