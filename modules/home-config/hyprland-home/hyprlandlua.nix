@@ -69,6 +69,9 @@ in
                     accel_profile = "flat",
                     kb_file = "${config.xdg.configHome}/hypr/br-caps-f24.xkb",
                 },
+                render = {
+                    cm_auto_hdr = 0,
+                },
                 misc = {
                     disable_hyprland_logo = true,
                     disable_splash_rendering = true,
