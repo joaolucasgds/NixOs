@@ -33,6 +33,17 @@
                 Fingerprinting = true;
             };
 
+            WebsiteFilter = {
+                Block = [
+                    "*://*.youtube.com/*"
+                    "*://*.instagram.com/*"
+                    "*://*.threads.net/*"
+                    "*://*.x.com/*"
+                    "*://*.twitter.com/*"
+                    "*://*.tiktok.com/*"
+                ];
+            };
+
             ExtensionSettings = {
                 "*" = {
                     installation_mode = "blocked";
