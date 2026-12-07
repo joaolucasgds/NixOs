@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
     # These configs are standard across almost any machine i could own
@@ -51,7 +51,32 @@
     hardware.bluetooth.enable = true;
 
     documentation.nixos.enable = false;
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-    nix.settings.auto-optimise-store = true;
+
+    nix.settings = {
+        substituters = lib.mkForce [
+            "https://cache.nixos.org/"
+        ];
+
+        trusted-public-keys = lib.mkForce [
+            "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        ];
+
+        trusted-substituters = lib.mkForce [];
+        trusted-users = lib.mkForce [ "root" ];
+
+        extra-substituters = lib.mkForce [];
+        extra-trusted-public-keys = lib.mkForce [];
+        extra-trusted-substituters = lib.mkForce [];
+        extra-trusted-users = lib.mkForce [];
+
+        require-sigs = lib.mkForce true;
+        accept-flake-config = lib.mkForce false;
+        sandbox = lib.mkForce true;
+        sandbox-fallback = lib.mkForce false;
+
+        experimental-features = [ "nix-command" "flakes" ];
+        auto-optimise-store = true;
+    };
+    nix.extraOptions = lib.mkForce "";
 }
 
