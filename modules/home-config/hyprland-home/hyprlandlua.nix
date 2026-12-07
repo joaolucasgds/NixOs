@@ -129,6 +129,7 @@ in
             hl.bind("CONTROL + SHIFT + A", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
             hl.bind("CONTROL + SHIFT + 3", hl.dsp.exec_cmd("dms ipc call settings toggle"))
             hl.bind("CONTROL + SHIFT + E", hl.dsp.exec_cmd("scrcpy --video-bit-rate=5M --max-fps=61 --max-size=720 --tcpip"))
+            hl.bind("CONTROL + SHIFT + 4", hl.dsp.exec_cmd("dms ipc call processlist toggle"))
             hl.bind(mainMod .. " + CONTROL + Alt_L", hl.dsp.exec_cmd("dms ipc call bar toggle index 0"))
             hl.bind("CONTROL + SHIFT + W", hl.dsp.exec_cmd("dms ipc wallpaperCarousel toggle"))
             hl.bind(mainMod .. " + 1", hl.dsp.exec_cmd("bruh - 10"))
