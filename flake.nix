@@ -47,7 +47,7 @@
 
         cachyos = {
             url = "github:xddxdd/nix-cachyos-kernel";
-            # Why not?
+            # Doing this would introduce possible incompatibility, but i am afraid of package duplication
             # inputs.nixpkgs.follows = "nixpkgs";
         };
     };
