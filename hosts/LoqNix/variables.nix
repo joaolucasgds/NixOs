@@ -48,7 +48,7 @@ rec {
     #Would be cool if rebuild had a way to check for maintainerless pkgs
 
     # Automatically derived attributes — do not edit
-    host = builtins.trace "Host = ${choosenHost}" choosenHost;
+    host = choosenHost;
     eac = kernel == "linuxPackages-cachyos-eac";
 }
 
