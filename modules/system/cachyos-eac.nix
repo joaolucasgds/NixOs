@@ -16,6 +16,9 @@
     # Delegate LSM configuration to CachyOS EAC and not nixos implict security module
     security.lsm = lib.mkForce [];
 
+    # Fix systemdboot list order
+    boot.loader.systemd-boot.sortKey = "cachyos";
+
     environment.systemPackages = [
         pkgs.sbctl
     ];
