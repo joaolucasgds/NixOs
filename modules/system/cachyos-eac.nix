@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 
 {
     imports = [
@@ -12,6 +12,9 @@
 
     cachyos-eac.enable = true;
     services.epic-eac.enable = true;
+
+    # Delegate LSM configuration to CachyOS EAC and not nixos implict security module
+    security.lsm = lib.mkForce [];
 
     environment.systemPackages = [
         pkgs.sbctl
