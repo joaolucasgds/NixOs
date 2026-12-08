@@ -25,7 +25,6 @@ let
     ];
     #                                                                                                       11
     windowsBootEntryList = [ "0000" "0001" "0002" "0003" "0004" "0005" "0006" "0007" "0008" "0009" "0010" "None"];
-    eac = kernel == "linuxPackages-cachyos-eac";
 
     #Setting here
     kernel = builtins.elemAt kernelList 0;
@@ -45,6 +44,7 @@ in
     video = builtins.trace "Video = ${video}" video;
     bootloaderTimeout = builtins.trace "BLT = ${toString bootloaderTimeout}" bootloaderTimeout;
     windowsBootEntry = builtins.trace "WindowsBootEntry = ${windowsBootEntry}" windowsBootEntry;
+    eac = kernel == "linuxPackages-cachyos-eac";
 
     #Then i set here too which is dumb, should only be one spot
     vmTools = false;
