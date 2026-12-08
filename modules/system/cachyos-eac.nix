@@ -4,6 +4,7 @@
     imports = [
         inputs.cachyos.nixosModules.cachyos-eac
         inputs.cachyos.nixosModules.epic-eac
+        ./cachyos-eac-enrollment.nix
     ];
 
     nixpkgs.overlays = [
