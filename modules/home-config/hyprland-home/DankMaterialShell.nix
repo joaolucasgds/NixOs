@@ -19,10 +19,10 @@
             dankKDEConnect = {
                 enable = true;
                 src = "${pkgs.fetchFromGitHub {
-                    owner = "AvengeMedia";
-                    repo = "dms-plugins";
-                    rev = "master"; 
-                    hash = "sha256-QgeeB6Ix8L5oaqTUCopPvGu6vr0ECsF+jO3mQIxPKIw="; 
+                    owner = "duxlabs-dev";
+                    repo = "dux-plugins";
+                    rev = "f1a7714d97cca1da09d08ab488499a8d8a23794c";#github:f1a7714d97cca1da09d08ab488499a8d8a23794c
+                    hash = "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=";#sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=
                 }}/DankKDEConnect";
             };
 
@@ -31,8 +31,8 @@
                 src = "${pkgs.fetchFromGitHub {
                     owner = "motor-dev";
                     repo = "wallpaperCarousel";
-                    rev = "main"; 
-                    hash = "sha256-j0YnjGddXKozLWk9jUkvO+f7wUkRFXcIT5FfurrJsTo="; 
+                    rev = "0ed803b40736359d3b32aa9cd3aaf342b3695759";#github:0ed803b40736359d3b32aa9cd3aaf342b3695759
+                    hash = "sha256-Il96KqrTNS00sQDpd2jX+NjgGa74RqKBELxE7sM5OO0=";#sha256-Il96KqrTNS00sQDpd2jX+NjgGa74RqKBELxE7sM5OO0= 
                 }}";
 
                 settings = {
