@@ -13,6 +13,7 @@
         ./core.nix
         ./systempkgs.nix
         ./security.nix
+        ./info.nix
     
     ] ++ lib.optionals (!hostvars.eac) [
         ./secureboot.nix
