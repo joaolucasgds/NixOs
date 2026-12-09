@@ -1,4 +1,4 @@
-{ pkgs, config, hostvars, ... }:
+{ pkgs, hostvars, ... }:
 
 let
         baseSettings = {
@@ -18,6 +18,9 @@ let
         lockAtStartup = false;
         acMonitorTimeout = 600;
         lockScreenShowProfileImage = false;
+        systemTrayIconTintMode = "primary";
+        systemTrayIconTintSaturation = 0;
+        systemTrayIconTintStrength = 200;
 
         cursorSettings = {
             theme = "Adwaita";
@@ -93,6 +96,15 @@ let
                     { id = "notificationButton"; enabled = true; }
                     { id = "battery"; enabled = true; }
                     { id = "controlCenterButton"; enabled = true; }
+                    { 
+                        id = "systemTray"; 
+                        enabled = true;
+                        trayAutoOverflow = true;
+                        trayUseInlineExpansion = true;
+                        overflowMode = "always";
+                        trayMaxVisibleItems = 0;
+                        trayIconSpacing = 0;
+                    }
                 ];
             }
         ];

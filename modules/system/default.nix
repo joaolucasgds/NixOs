@@ -5,7 +5,6 @@
 
         ./home.nix
         ./flatpak.nix
-        ./secureboot.nix
         ./fonts.nix
         ./inputmethod.nix
         ./services.nix
@@ -14,11 +13,18 @@
         ./core.nix
         ./systempkgs.nix
         ./security.nix
-
-        # ./vm.nix
+        ./zram.nix
+        ./info.nix
+    
+    ] ++ lib.optionals (!hostvars.eac) [
+        ./secureboot.nix
+    ] ++ lib.optionals hostvars.eac [
+        ./cachyos-eac.nix
+    ] ++ lib.optionals hostvars.vmTools [
+        ./vm.nix
     ] ++ lib.optionals ( hostvars.video == "nvidia") [
         ./nvidia.nix #Waiting for the day i can comment this out
-    ] ++ lib.optionals (hostvars.laptop) [
+    ] ++ lib.optionals hostvars.laptop [
         ./power-monitor.nix
     ];
 }

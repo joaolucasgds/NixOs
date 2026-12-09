@@ -17,8 +17,11 @@ in
     networking.hostName = hostvars.host; 
     networking.networkmanager.enable = true;
 
-    boot.kernelPackages = pkgs.${hostvars.kernel};
-    boot.loader.efi.canTouchEfiVariables = true;
+    boot = {
+        kernelPackages = lib.mkIf (!hostvars.eac) pkgs.${hostvars.kernel};
+        loader.efi.canTouchEfiVariables = true;
+        loader.timeout = hostvars.bootloaderTimeout;
+    };
 
     #i2c needed for ddcutil
     hardware.i2c.enable = true;

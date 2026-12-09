@@ -17,8 +17,6 @@
 	        autoReboot = true;
 	    };
     };
-
-    boot.loader.timeout = hostvars.bootloaderTimeout;
   
     environment.systemPackages = [ pkgs.sbctl ];
 }

@@ -44,6 +44,12 @@
             url = "github:AvengeMedia/DankMaterialShell/stable";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        cachyos = {
+            url = "github:xddxdd/nix-cachyos-kernel";
+            # Doing this would introduce possible incompatibility, but i am afraid of package duplication
+            # inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = { nixpkgs, ... }@inputs: 
