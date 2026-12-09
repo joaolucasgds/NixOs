@@ -17,6 +17,34 @@ in
         };
     '';
 
+    #LoqNix
+    home.activation.initializeDmsOutputs =
+        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            dir="${config.xdg.configHome}/hypr/dms"
+
+            run mkdir -p "$dir"
+
+            if [ ! -e "$dir/outputs.lua" ]; then
+                run touch "$dir/outputs.lua"
+            fi
+        '';
+
+    home.activation.initializeDmsCursor =
+        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            dir="${config.xdg.configHome}/hypr/dms"
+
+            run mkdir -p "$dir"
+
+            if [ ! -e "$dir/cursor.lua" ]; then
+                cat > "$dir/cursor.lua" <<'EOF'
+    -- Initialized by Home Manager
+
+    hl.env("HYPRCURSOR_THEME", "Adwaita")
+    hl.env("XCURSOR_THEME", "Adwaita")
+    EOF
+            fi
+        '';
+
     wayland.windowManager.hyprland = {
         enable = true;
         package = null; # installed as a systempkg, null here to prevent duplicate
@@ -40,7 +68,7 @@ in
                 hl.exec_cmd("bash -c 'hyprctl dispatch submap nothing; while ! hyprctl layers -j | grep -q \"dms:bar\"; do sleep 0.1; done; sleep 0.5; hyprctl dispatch submap reset'")
                 hl.exec_cmd("fcitx5 -d -r")
                 hl.exec_cmd("${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1")
-                hl.exec_cmd("sh -c 'sleep 3 && if ! grep -q \"wallpaperPath\" ~/.local/state/DankMaterialShell/session.json 2>/dev/null; then dms ipc wallpaper set ${defaultWallpaper}; fi'")
+                hl.exec_cmd("sh -c 'if ! grep -q \"wallpaperPath\" ~/.local/state/dms/session.json 2>/dev/null; then i=0; while [ \"$i\" -lt 3000 ]; do dms ipc call wallpaper set \"${defaultWallpaper}\" 2>&1 | grep -q \"^SUCCESS:\" && break; i=$((i + 1)); sleep 0.1; done; fi'")
             end)
 
             hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
