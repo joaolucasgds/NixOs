@@ -13,9 +13,10 @@
         ./core.nix
         ./systempkgs.nix
         ./security.nix
-        ./zram.nix
         ./info.nix
-    
+
+    ] ++ lib.optionals hostvars.zram [
+        ./zram.nix
     ] ++ lib.optionals (!hostvars.eac) [
         ./secureboot.nix
     ] ++ lib.optionals hostvars.eac [

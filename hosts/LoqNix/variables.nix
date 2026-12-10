@@ -34,6 +34,7 @@ rec {
     windowsBootEntry = builtins.elemAt windowsBootEntryList 4;#Run "efibootmgr" to discover
     vmTools = false;
     laptop = true;
+    zram = true;
     gitSigningPubKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAgZ1T0HJbldDUbQR1OwLym/46ECcYySP1VQslBTNjTt joaolucasgdesouza@gmail.com";
     # Monitor setup Details ||| Run "grep . /sys/class/drm/*/status" to discover
     prMonitor = "HDMI-A-1";
