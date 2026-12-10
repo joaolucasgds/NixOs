@@ -65,7 +65,6 @@ in
 
             hl.on("hyprland.start", function()
                 hl.exec_cmd("${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
-                hl.exec_cmd("bash -c 'hyprctl dispatch submap nothing; while ! hyprctl layers -j | grep -q \"dms:bar\"; do sleep 0.1; done; sleep 0.5; hyprctl dispatch submap reset'")
                 hl.exec_cmd("fcitx5 -d -r")
                 hl.exec_cmd("${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1")
                 hl.exec_cmd("sh -c 'if ! grep -q \"wallpaperPath\" ~/.local/state/dms/session.json 2>/dev/null; then i=0; while [ \"$i\" -lt 3000 ]; do dms ipc call wallpaper set \"${defaultWallpaper}\" 2>&1 | grep -q \"^SUCCESS:\" && break; i=$((i + 1)); sleep 0.1; done; fi'")
