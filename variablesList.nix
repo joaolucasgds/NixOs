@@ -4,6 +4,7 @@ vars@{
     video,
     bootloaderTimeout,
     windowsBootEntry,
+    flatpak,
     vmTools,
     laptop,
     zram,
@@ -27,6 +28,7 @@ assert builtins.isString windowsBootEntry;
 assert builtins.isBool vmTools;
 assert builtins.isBool laptop;
 assert builtins.isBool zram;
+assert builtins.isBool flatpak;
 assert builtins.isString gitSigningPubKey;
 assert builtins.isString prMonitor;
 assert builtins.isString seMonitor;

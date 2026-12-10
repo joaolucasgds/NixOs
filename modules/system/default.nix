@@ -4,7 +4,6 @@
     imports = [
 
         ./home.nix
-        ./flatpak.nix
         ./fonts.nix
         ./inputmethod.nix
         ./services.nix
@@ -15,6 +14,8 @@
         ./security.nix
         ./info.nix
 
+    ] ++ lib.optionals hostvars.flatpak [
+        ./flatpak.nix
     ] ++ lib.optionals hostvars.zram [
         ./zram.nix
     ] ++ lib.optionals (!hostvars.eac) [

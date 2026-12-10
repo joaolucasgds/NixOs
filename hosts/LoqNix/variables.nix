@@ -35,6 +35,7 @@ import ../../variablesList.nix rec {
     vmTools = false;
     laptop = true;
     zram = true;
+    flatpak = true;
     gitSigningPubKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAgZ1T0HJbldDUbQR1OwLym/46ECcYySP1VQslBTNjTt joaolucasgdesouza@gmail.com";
     # Monitor setup Details ||| Run "grep . /sys/class/drm/*/status" to discover
     prMonitor = "HDMI-A-1";
