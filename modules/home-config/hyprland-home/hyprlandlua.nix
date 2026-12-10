@@ -59,6 +59,16 @@ in
                 no_screen_share = true,
             })
 
+            hl.window_rule({
+                match = {
+                    class = "^xdg-desktop-portal-gtk$",
+                    title = "^(File Upload|Open|Save|Select|Upload|Export|Import).*"
+                },
+                float = true,
+                center = true,
+                size = {"monitor_w * 0.5", "monitor_h * 0.6"}
+            })
+
             hl.on("hyprland.shutdown", function()
                 hl.exec_cmd("systemctl --user stop hyprland-session.target")
             end)
