@@ -21,6 +21,12 @@ __:
             #Toggle tmux window resize
             bind -n F10 set -g window-size latest \; display-message "Resize: Auto"
             bind -n F11 set -g window-size manual \; display-message "Resize: Manual"
+
+            bind-key P \
+            new-window -d -c "#{pane_current_path}" -n nvim nvim \; \
+            new-window -d -c "#{pane_current_path}" -n yazi yazi \; \
+            new-window -d -c "#{pane_current_path}" -n lazygit lazygit \; \
+            display-message -d 3000 "Opened: Neovim, Yazi and Lazygit"
         '';
     };
 }
