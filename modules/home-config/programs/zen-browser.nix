@@ -82,7 +82,7 @@
     home.activation = {
         linkZenTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             ZEN_DIR="${config.home.homeDirectory}/.config/zen"
-            DMS_CONFIG="${config.home.homeDirectory}/.config/DankMaterialShell"
+            DMS_CONFIG="${config.home.homeDirectory}/.config/dms"
             THEME_SOURCE="$DMS_CONFIG/zen.css"
 
             mkdir -p "$DMS_CONFIG"
