@@ -52,7 +52,8 @@
         [config]
 
         [templates.metrolist]
-        input_path = "${./matugen/metrolist.properties}"
+        input_path = "${pkgs.writeText "metrolist.properties"
+            (builtins.readFile "${inputs.metrolist}/docs/matugen-template.properties")}"
         output_path = "${config.xdg.configHome}/metrolist/matugen.properties"
     '';
 }
