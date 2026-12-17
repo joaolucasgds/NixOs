@@ -8,6 +8,7 @@ __:
         ./hyprland-home/DankMaterialShell.nix
         ./hyprland-home/theming.nix
         ./hyprland-home/youtube.nix
+        ./hyprland-home/metrolist.nix
 
         ./programs/yazi.nix
         ./programs/mpv.nix

@@ -47,5 +47,13 @@
         enableAudioWavelength = true;      # Audio visualizer (cava)
         enableCalendarEvents = true;       # Calendar integration (khal)
     };
+
+    xdg.configFile."matugen/config.toml".text = ''
+        [config]
+
+        [templates.metrolist]
+        input_path = "${./matugen/metrolist.properties}"
+        output_path = "${config.xdg.configHome}/metrolist/matugen.properties"
+    '';
 }
 
