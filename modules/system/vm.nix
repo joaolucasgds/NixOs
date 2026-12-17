@@ -6,8 +6,14 @@
     environment.systemPackages = [ pkgs.qemu ];
     users.users.jl.extraGroups = [ "libvirtd" ];
 
-    virtualisation.libvirtd.enable = true;
-    virtualisation.spiceUSBRedirection.enable = true;
+    virtualisation = {
+        libvirtd = {
+            enable = true;
+            onBoot = "ignore";
+            onShutdown = "shutdown";
+        };
+        spiceUSBRedirection.enable = true;
+    };
 
     # virtualisation.waydroid = {
     #     enable = true;
